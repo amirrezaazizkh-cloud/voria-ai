@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voria AI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090711;
+ color:#fff;
+ font-family:'Vazirmatn',sans-serif;
+ min-height:100vh;
+}
+header{
+ height:75px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #292035;
+ background:#100c1a;
+}
+.logo{
+ font-size:25px;
+ font-weight:800;
+ color:#b99aff;
+ letter-spacing:1px;
+}
+.status{font-size:12px;color:#9e90ae}
+main{
+ max-width:850px;
+ margin:65px auto;
+ padding:20px;
+}
+.hero{text-align:center;margin-bottom:35px}
+.hero h1{font-size:38px;margin:0;color:#c5a5ff}
+.hero p{color:#a79bb5;font-size:14px}
+.panel{
+ background:#151020;
+ border:1px solid #38284e;
+ border-radius:22px;
+ padding:20px;
+ box-shadow:0 15px 60px #0008;
+}
+.messages{
+ height:330px;
+ overflow-y:auto;
+ display:flex;
+ flex-direction:column;
+ gap:13px;
+ padding:10px 3px;
+}
+.msg{
+ padding:12px 16px;
+ border-radius:15px;
+ max-width:85%;
+ line-height:1.9;
+ font-size:14px;
+}
+.bot{background:#261a38;align-self:flex-start}
+.user{background:#56358b;align-self:flex-end}
+.input-area{display:flex;gap:9px;margin-top:15px}
+input{
+ flex:1;
+ min-width:0;
+ background:#0e0b16;
+ border:1px solid #49355f;
+ border-radius:13px;
+ padding:15px;
+ color:white;
+ font-family:inherit;
+ outline:none;
+}
+button{
+ border:0;
+ border-radius:12px;
+ background:linear-gradient(135deg,#9a60e8,#6738b3);
+ color:white;
+ padding:12px 20px;
+ font-family:inherit;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{filter:brightness(1.15)}
+.tools{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-top:18px;
+}
+.tool{
+ background:#1c1428;
+ border:1px solid #342546;
+ border-radius:14px;
+ padding:17px;
+ text-align:center;
+ cursor:pointer;
+ color:#d5c0f7;
+}
+.tool:hover{background:#302044}
+footer{text-align:center;color:#70667c;font-size:12px;margin-top:30px}
+@media(max-width:550px){
+ main{margin:35px auto}
+ .hero h1{font-size:30px}
+ .messages{height:350px}
+ .input-area button{padding:10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">VORIA AI ✦</div>
+ <div class="status">● Personal Assistant</div>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>سلام، به Voria خوش اومدی</h1>
+  <p>هر چیزی در ذهنته بپرس؛ از اینجا شروع کنیم.</p>
+ </section>
+
+ <section class="panel">
+  <div class="messages" id="messages">
+   <div class="msg bot">
+    سلام! من Voria هستم ✨<br>
+    آماده‌ام به حرف‌هات گوش بدم و برای پیدا کردن راه‌حل کمکت کنم.
+   </div>
+  </div>
+  <div class="input-area">
+   <input id="question" placeholder="چی توی ذهنته؟" />
+   <button onclick="sendMessage()">ارسال</button>
+  </div>
+ </section>
+
+ <section class="tools">
+  <div class="tool" onclick="quick('یه فال سرگرم‌کننده برام بگیر')">🔮 فال روزانه</div>
+  <div class="tool" onclick="quick('برای تصمیم‌گیری کمکم کن')">🧠 راهنمای تصمیم‌گیری</div>
+  <div class="tool" onclick="quick('امروز بهم انگیزه بده')">✨ انگیزه روزانه</div>
+  <div class="tool" onclick="quick('می‌خوام درباره مشکلم صحبت کنم')">💬 مشاور شخصی</div>
+ </section>
+
+ <footer>VORIA AI · YOUR PERSONAL AI COMPANION</footer>
+</main>
+
+<script>
+function addMessage(text,type){
+ const box=document.getElementById('messages');
+ const div=document.createElement('div');
+ div.className='msg '+type;
+ div.textContent=text;
+ box.appendChild(div);
+ box.scrollTop=box.scrollHeight;
+}
+
+function sendMessage(){
+ const input=document.getElementById('question');
+ const text=input.value.trim();
+ if(!text)return;
+ addMessage(text,'user');
+ input.value='';
+ addMessage('پیامت دریافت شد! برای فعال شدن پاسخ هوش مصنوعی واقعی، باید در مرحله بعد اتصال امن AI را راه‌اندازی کنیم. 💜','bot');
+}
+
+function quick(text){
+ document.getElementById('question').value=text;
+ sendMessage();
+}
+
+document.getElementById('question').addEventListener('keydown',function(e){
+ if(e.key==='Enter')sendMessage();
+});
+</script>
+
+</body>
+</html>
