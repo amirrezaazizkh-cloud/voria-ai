@@ -3,112 +3,70 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voria AI</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#090711;
- color:#fff;
- font-family:'Vazirmatn',sans-serif;
- min-height:100vh;
+ margin:0;background:#090711;color:white;
+ font-family:Vazirmatn,sans-serif;
 }
 header{
- height:75px;
- padding:0 7%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #292035;
- background:#100c1a;
+ background:#120d1d;border-bottom:1px solid #332341;
+ padding:17px 6%;display:flex;
+ justify-content:space-between;align-items:center;
 }
-.logo{
- font-size:25px;
- font-weight:800;
- color:#b99aff;
- letter-spacing:1px;
-}
-.status{font-size:12px;color:#9e90ae}
-main{
- max-width:850px;
- margin:65px auto;
- padding:20px;
-}
-.hero{text-align:center;margin-bottom:35px}
-.hero h1{font-size:38px;margin:0;color:#c5a5ff}
-.hero p{color:#a79bb5;font-size:14px}
+.logo{font-size:25px;font-weight:800;color:#c39bff}
+.status{font-size:12px;color:#9f91ae}
+main{max-width:850px;margin:45px auto;padding:16px}
+.hero{text-align:center;margin-bottom:25px}
+.hero h1{color:#c49aff;font-size:32px}
+.hero p{color:#a99db5;font-size:14px}
 .panel{
- background:#151020;
- border:1px solid #38284e;
- border-radius:22px;
- padding:20px;
- box-shadow:0 15px 60px #0008;
+ background:#151020;border:1px solid #3a2850;
+ border-radius:20px;padding:17px;
+ box-shadow:0 15px 50px #0008;
 }
 .messages{
- height:330px;
- overflow-y:auto;
- display:flex;
- flex-direction:column;
- gap:13px;
- padding:10px 3px;
+ height:390px;overflow-y:auto;
+ display:flex;flex-direction:column;gap:12px;
+ padding:8px;
 }
 .msg{
- padding:12px 16px;
- border-radius:15px;
- max-width:85%;
- line-height:1.9;
- font-size:14px;
+ max-width:85%;padding:12px 15px;
+ border-radius:15px;font-size:14px;line-height:2;
+ overflow-wrap:anywhere;
 }
-.bot{background:#261a38;align-self:flex-start}
-.user{background:#56358b;align-self:flex-end}
-.input-area{display:flex;gap:9px;margin-top:15px}
+.bot{background:#291c3b;align-self:flex-start}
+.user{background:#59378d;align-self:flex-end}
+.input-area{display:flex;gap:8px;margin-top:12px}
 input{
- flex:1;
- min-width:0;
- background:#0e0b16;
- border:1px solid #49355f;
- border-radius:13px;
- padding:15px;
- color:white;
- font-family:inherit;
+ flex:1;min-width:0;background:#0d0a15;
+ border:1px solid #49345f;border-radius:12px;
+ color:white;padding:14px;font-family:inherit;
  outline:none;
 }
 button{
- border:0;
- border-radius:12px;
- background:linear-gradient(135deg,#9a60e8,#6738b3);
- color:white;
- padding:12px 20px;
- font-family:inherit;
- font-weight:bold;
+ border:0;border-radius:11px;padding:12px 17px;
+ background:linear-gradient(135deg,#a36aef,#6335ac);
+ color:white;font-family:inherit;font-weight:bold;
  cursor:pointer;
 }
-button:hover{filter:brightness(1.15)}
-.tools{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
- margin-top:18px;
-}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:13px}
+.clear{background:#332034;color:#e8b7c5;font-size:12px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:17px}
 .tool{
- background:#1c1428;
- border:1px solid #342546;
- border-radius:14px;
- padding:17px;
- text-align:center;
- cursor:pointer;
- color:#d5c0f7;
+ background:#1d152a;border:1px solid #39284e;
+ border-radius:13px;padding:17px;text-align:center;
+ color:#d7c2f4;cursor:pointer;
 }
-.tool:hover{background:#302044}
-footer{text-align:center;color:#70667c;font-size:12px;margin-top:30px}
-@media(max-width:550px){
- main{margin:35px auto}
- .hero h1{font-size:30px}
+footer{text-align:center;color:#71677b;font-size:11px;margin:25px}
+@media(max-width:500px){
+ main{margin:25px auto}
+ .hero h1{font-size:26px}
  .messages{height:350px}
- .input-area button{padding:10px}
 }
 </style>
 </head>
@@ -116,55 +74,89 @@ footer{text-align:center;color:#70667c;font-size:12px;margin-top:30px}
 
 <header>
  <div class="logo">VORIA AI ✦</div>
- <div class="status">● Personal Assistant</div>
+ <div class="status">● حافظه محلی فعال</div>
 </header>
 
 <main>
- <section class="hero">
-  <h1>سلام، به Voria خوش اومدی</h1>
-  <p>هر چیزی در ذهنته بپرس؛ از اینجا شروع کنیم.</p>
- </section>
+ <div class="hero">
+  <h1>خوش برگشتی ✨</h1>
+  <p>هر چیزی در ذهنته، اینجا می‌تونی مطرح کنی.</p>
+ </div>
 
  <section class="panel">
-  <div class="messages" id="messages">
-   <div class="msg bot">
-    سلام! من Voria هستم ✨<br>
-    آماده‌ام به حرف‌هات گوش بدم و برای پیدا کردن راه‌حل کمکت کنم.
-   </div>
-  </div>
+  <div class="messages" id="messages"></div>
+
   <div class="input-area">
-   <input id="question" placeholder="چی توی ذهنته؟" />
+   <input id="question" placeholder="پیامت رو بنویس...">
    <button onclick="sendMessage()">ارسال</button>
   </div>
+
+  <div class="actions">
+   <span class="status" id="memoryStatus">حافظه آماده است</span>
+   <button class="clear" onclick="clearMemory()">پاک کردن حافظه</button>
+  </div>
  </section>
 
- <section class="tools">
-  <div class="tool" onclick="quick('یه فال سرگرم‌کننده برام بگیر')">🔮 فال روزانه</div>
-  <div class="tool" onclick="quick('برای تصمیم‌گیری کمکم کن')">🧠 راهنمای تصمیم‌گیری</div>
-  <div class="tool" onclick="quick('امروز بهم انگیزه بده')">✨ انگیزه روزانه</div>
-  <div class="tool" onclick="quick('می‌خوام درباره مشکلم صحبت کنم')">💬 مشاور شخصی</div>
- </section>
+ <div class="tools">
+  <div class="tool" onclick="quick('یک فال سرگرم‌کننده برایم بگیر')">🔮 فال سرگرمی</div>
+  <div class="tool" onclick="quick('برای تصمیم‌گیری کمکم کن')">🧠 تصمیم‌گیری</div>
+  <div class="tool" onclick="quick('امروز بهم انگیزه بده')">✨ انگیزه</div>
+  <div class="tool" onclick="quick('می‌خواهم درباره مشکلم صحبت کنم')">💬 مشاوره</div>
+ </div>
 
- <footer>VORIA AI · YOUR PERSONAL AI COMPANION</footer>
+ <footer>VORIA AI · YOUR PERSONAL AI</footer>
 </main>
 
 <script>
-function addMessage(text,type){
+const KEY = 'voria_private_memory_v1';
+
+const welcome = {
+ role:'bot',
+ text:'سلام! من Voria هستم 💜 مکالماتت روی همین دستگاه ذخیره می‌شوند. از کجا شروع کنیم؟'
+};
+
+let history = [];
+
+function saveMemory(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(history));
+  document.getElementById('memoryStatus').textContent='حافظه ذخیره شد ✓';
+ }catch(e){
+  document.getElementById('memoryStatus').textContent='خطا در ذخیره حافظه';
+ }
+}
+
+function render(){
  const box=document.getElementById('messages');
- const div=document.createElement('div');
- div.className='msg '+type;
- div.textContent=text;
- box.appendChild(div);
+ box.replaceChildren();
+
+ history.forEach(item=>{
+  const div=document.createElement('div');
+  div.className='msg '+(item.role==='user'?'user':'bot');
+  div.textContent=item.text;
+  box.appendChild(div);
+ });
+
  box.scrollTop=box.scrollHeight;
+}
+
+function addMessage(role,text){
+ history.push({role,text});
+ saveMemory();
+ render();
 }
 
 function sendMessage(){
  const input=document.getElementById('question');
  const text=input.value.trim();
  if(!text)return;
- addMessage(text,'user');
+
  input.value='';
- addMessage('پیامت دریافت شد! برای فعال شدن پاسخ هوش مصنوعی واقعی، باید در مرحله بعد اتصال امن AI را راه‌اندازی کنیم. 💜','bot');
+ addMessage('user',text);
+
+ addMessage('bot',
+ 'پیامت رو دریافت کردم 💜 حافظه محلی فعاله. برای اینکه بتونم پاسخ هوشمند واقعی بدم، در مرحله بعد موتور هوش مصنوعی رو به‌صورت امن وصل می‌کنیم.'
+ );
 }
 
 function quick(text){
@@ -172,10 +164,33 @@ function quick(text){
  sendMessage();
 }
 
-document.getElementById('question').addEventListener('keydown',function(e){
+function clearMemory(){
+ if(!confirm('تمام مکالمات ذخیره‌شده پاک شوند؟'))return;
+ history=[welcome];
+ saveMemory();
+ render();
+}
+
+document.getElementById('question').addEventListener('keydown',e=>{
  if(e.key==='Enter')sendMessage();
 });
-</script>
 
+try{
+ const saved=localStorage.getItem(KEY);
+ history=saved?JSON.parse(saved):[welcome];
+
+ if(!Array.isArray(history))history=[welcome];
+ history=history.filter(x=>
+  x && ['user','bot'].includes(x.role) &&
+  typeof x.text==='string'
+ );
+ if(!history.length)history=[welcome];
+
+ render();
+}catch(e){
+ history=[welcome];
+ render();
+}
+</script>
 </body>
 </html>
